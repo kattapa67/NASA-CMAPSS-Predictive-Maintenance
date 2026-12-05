@@ -1,9 +1,7 @@
+streamlit
 numpy
 pandas
 matplotlib
 scikit-learn
 torch
 joblib
-xgboost
-jupyter
-requests
