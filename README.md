@@ -87,7 +87,9 @@ The following results are from the final selected Combined LSTM model. Metrics u
 - FD002 achieved an MAE of approximately 14.78 cycles.
 - The model performed across both single-condition and multi-condition datasets.
 - FD002 remained more challenging due to its multiple operating conditions.
+### Model Performance Visualization
 
+![Final Model Performance](final_model_performance.png)
 ## 7. Reusable Prediction Pipeline
 
 A reusable Python function was developed to predict RUL for an engine.
