@@ -12,7 +12,7 @@
 
 **MachHigh — Interactive Predictive Maintenance Dashboard**
 
-[Launch MachHigh](https://share.streamlit.io/)
+[Launch MachHigh](https://machigh.streamlit.app/)
 
 Explore engine health, predict Remaining Useful Life (RUL),
 analyse sensor trends, and upload custom engine data.
