@@ -1,70 +1,106 @@
-# NASA C-MAPSS Predictive Maintenance Using Deep Learning
+# 🚀 MachHigh — Predictive Maintenance with Deep Learning
 
-## 1. Project Overview
+<p align="center">
+  <b>Predicting the Remaining Useful Life of Turbofan Engines</b>
+  <br>
+  NASA C-MAPSS | PyTorch | LSTM | Streamlit
+</p>
 
-A deep learning-based predictive maintenance project that estimates
-the Remaining Useful Life (RUL) of simulated turbofan engines using
-multivariate sensor time-series data.
+---
 
-The project uses NASA C-MAPSS datasets FD001 and FD002 and implements
-a Long Short-Term Memory (LSTM) neural network using PyTorch.
+## 🌐 Live Dashboard
 
-The objective is to predict how many operating cycles an engine has
-remaining before simulated failure.
+**MachHigh — Interactive Predictive Maintenance Dashboard**
 
-## 2. Project Objectives
+[Launch MachHigh](https://share.streamlit.io/)
 
-- Analyse turbofan engine sensor data.
-- Understand degradation patterns over operating cycles.
-- Develop a sequence-based RUL prediction model.
-- Evaluate generalisation across different operating conditions.
-- Build a reusable engine RUL prediction pipeline.
+Explore engine health, predict Remaining Useful Life (RUL),
+analyse sensor trends, and upload custom engine data.
 
-## 3. Dataset
+---
 
-Dataset: NASA Commercial Modular Aero-Propulsion System Simulation
-(C-MAPSS).
+## 📌 Project Overview
+
+MachHigh is an end-to-end predictive maintenance project
+that estimates the Remaining Useful Life (RUL) of simulated
+turbofan engines using multivariate sensor time-series data.
+
+The project combines NASA C-MAPSS FD001 and FD002 datasets
+to train a Long Short-Term Memory (LSTM) regression model.
+
+The trained model is integrated into an interactive
+Streamlit dashboard for engine-level predictions.
+
+**Objective:** Estimate how many operating cycles an engine
+has remaining before simulated failure.
+
+---
+
+## 🛠️ Tech Stack
+
+- Python
+- PyTorch
+- NumPy and Pandas
+- Scikit-learn
+- Matplotlib
+- Streamlit
+- Jupyter Notebook
+
+---
+
+## 📊 Dataset
+
+Source: NASA Commercial Modular Aero-Propulsion System
+Simulation (C-MAPSS).
 
 | Dataset | Operating Conditions | Fault Modes |
 |---|---|---|
 | FD001 | One | One |
 | FD002 | Multiple | One |
 
-The training datasets contain complete run-to-failure trajectories.
-The test datasets contain partial engine trajectories with corresponding
-RUL labels.
+### Combined training data
 
-### Combined Dataset Statistics
-
-| Dataset | Training Rows | Training Engines |
+| Dataset | Training Rows | Engines |
 |---|---:|---:|
 | FD001 | 20,631 | 100 |
 | FD002 | 53,759 | 260 |
-| Combined | 74,390 | 360 |
+| **Combined** | **74,390** | **360** |
 
-## 4. Data Preprocessing
+Each engine is represented by operating settings and
+21 sensor measurements recorded over operating cycles.
 
-1. Loaded and inspected FD001 and FD002.
-2. Calculated RUL using the final observed cycle of each training engine.
-3. Capped RUL targets at 125 cycles.
+---
+
+## ⚙️ Data Preprocessing
+
+1. Load and combine FD001 and FD002.
+2. Calculate Remaining Useful Life for training engines.
+3. Cap RUL targets at 125 cycles.
 4. Split engines into training and validation sets.
-5. Standardised features using a scaler fitted only on training data.
-6. Generated sliding-window sequences of 30 cycles.
-7. Used all 24 operating-setting and sensor features.
+5. Standardise input features using a fitted scaler.
+6. Generate sliding-window sequences.
+7. Prepare 24 input features for LSTM training.
 
-### Sequence Configuration
-
-- Window length: 30 cycles
-- Input features: 24
-- Training sequences: 51,673
-- Validation sequences: 12,277
-
-## 5. Model Architecture
-
-The final model is a two-layer LSTM regression network.
+### Input configuration
 
 | Parameter | Value |
 |---|---:|
+| Operating settings | 3 |
+| Sensor features | 21 |
+| Total features | 24 |
+| Sequence window | 30 cycles |
+| RUL target cap | 125 cycles |
+
+---
+
+## 🧠 Model Architecture
+
+The final model uses a two-layer LSTM network
+for sequence-based regression.
+
+| Parameter | Value |
+|---|---:|
+| Model | LSTM |
 | Input features | 24 |
 | Hidden size | 64 |
 | LSTM layers | 2 |
@@ -75,108 +111,153 @@ The final model is a two-layer LSTM regression network.
 | Learning rate | 0.001 |
 | Batch size | 128 |
 
-The final LSTM output is passed through a fully connected layer
-to estimate the engine's capped RUL.
+The final LSTM representation is passed through a fully
+connected layer to estimate the engine's capped RUL.
 
-## 6. Official Test Results
+---
 
-Metrics below use capped RUL targets (maximum 125 cycles).
+## 📈 Model Evaluation
 
-| Metric | FD001 | FD002 |
-|---|---:|---:|
-| MAE | 10.4497 | 12.5421 |
-| RMSE | 14.2352 | 16.6822 |
-| R² | 0.8738 | 0.8491 |
-| NASA Score | 339.0785 | 1303.3428 |
+The model is evaluated separately on FD001 and FD002.
 
-### Interpretation
+Evaluation metrics include:
 
-- FD001 achieved an MAE of approximately 10.45 cycles.
-- FD002 achieved an MAE of approximately 12.54 cycles.
-- The model performed reasonably across both single-condition and
-  multi-condition datasets.
-- FD002 remained more challenging due to its multiple operating
-  conditions.
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R² score
+- NASA scoring function
 
-## 7. Reusable Prediction Pipeline
+The dashboard includes model performance visualisations
+and actual-versus-predicted comparisons.
 
-A reusable Python function was developed to predict RUL for an engine.
+---
 
-The function:
+## 💻 Interactive Dashboard
 
-1. Accepts an engine's historical sensor readings.
-2. Selects the trained 24 features.
-3. Applies the saved standardisation scaler.
-4. Extracts the latest 30 cycles.
-5. Generates a prediction using the trained LSTM.
+MachHigh provides an interactive interface for exploring
+engine health and generating predictions.
 
-### Example Prediction
+### Features
 
-FD002 test engine 1:
+- Switch between FD001 and FD002.
+- Select individual engine IDs.
+- View predicted Remaining Useful Life.
+- View engine health status.
+- Analyse sensor trends across operating cycles.
+- Upload custom engine sensor CSV files.
+- Generate predictions for uploaded engine histories.
+- Explore model performance metrics and plots.
 
-| Measurement | Value |
-|---|---:|
-| Predicted RUL | 10.38 cycles |
-| Actual RUL | 18 cycles |
-| Absolute Error | 7.62 cycles |
+### Prediction pipeline
 
-## 8. Model Verification
+```text
+Engine Sensor Data
+        |
+        v
+Input Validation
+        |
+        v
+Feature Extraction
+        |
+        v
+Saved StandardScaler
+        |
+        v
+Latest 30-Cycle Sequence
+        |
+        v
+Trained LSTM Model
+        |
+        v
+Predicted Remaining Useful Life
+        |
+        v
+MachHigh Dashboard
+```
 
-The saved model was independently reloaded and evaluated against
-previously generated predictions.
+---
 
-| Dataset | Engines Verified |
-|---|---:|
-| FD001 | 100 |
-| FD002 | 259 |
+## 📂 Repository Structure
 
-Maximum prediction difference was approximately 0.000004 cycles,
-confirming successful model reconstruction and reproducibility.
+```text
+NASA-CMAPSS-Predictive-Maintenance/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+│
+├── data/
+│   └── raw/
+│       ├── test_FD001.txt
+│       └── test_FD002.txt
+│
+├── models/
+│   ├── combined_fd001_fd002_config.json
+│   ├── combined_fd001_fd002_features.pkl
+│   ├── combined_fd001_fd002_lstm.pth
+│   └── combined_fd001_fd002_scaler.pkl
+│
+└── results/
+    ├── fd001_predictions.csv
+    └── fd002_predictions.csv
+```
 
-## 9. Saved Model Artifacts
+---
 
-The following artifacts are stored in the models directory:
+## 🚀 Run Locally
 
-- `combined_fd001_fd002_lstm.pth`
-- `combined_fd001_fd002_scaler.pkl`
-- `combined_fd001_fd002_features.pkl`
-- `combined_fd001_fd002_config.json`
+### 1. Clone the repository
 
-These files preserve the trained model and its preprocessing configuration.
+```bash
+git clone https://github.com/kattapa67/NASA-CMAPSS-Predictive-Maintenance.git
 
-## 10. Technologies Used
+cd NASA-CMAPSS-Predictive-Maintenance
+```
 
-- Python
-- PyTorch
-- NumPy
-- Pandas
-- Matplotlib
-- Scikit-learn
-- Jupyter Notebook
+### 2. Install dependencies
 
-## 11. Project Limitations
+```bash
+pip install -r requirements.txt
+```
 
-- The model predicts capped RUL, with a maximum target of 125 cycles.
-- Predictions may be less accurate for certain engines and RUL ranges.
-- Multiple operating conditions make FD002 more challenging.
-- C-MAPSS is a simulated dataset and does not represent direct
-  observations from commercial aircraft engines.
-- This model is intended for research and educational purposes.
-  It is not a certified aircraft maintenance or safety system.
+### 3. Launch the dashboard
 
-## 12. Future Improvements
+```bash
+streamlit run app.py
+```
 
-- Extend training and evaluation to FD003 and FD004.
-- Investigate operating-condition-aware normalisation.
-- Compare LSTM with Transformer-based time-series models.
-- Develop an interactive RUL prediction dashboard.
-- Evaluate performance using uncapped RUL targets.
-- Explore uncertainty estimation for predictions.
+---
 
-## 13. Attribution
+## 🔮 Future Improvements
 
-Dataset: NASA Commercial Modular Aero-Propulsion System Simulation
-(C-MAPSS).
+- Extend modelling to FD003 and FD004.
+- Experiment with Transformer-based time-series models.
+- Explore operating-condition-aware normalisation.
+- Implement prediction uncertainty estimation.
+- Improve generalisation across operating conditions.
+- Add more advanced engine degradation visualisations.
 
-Consult the dataset provider's terms and applicable usage permissions
-before redistribution or commercial use.
+---
+
+## ⚠️ Limitations
+
+- Predictions are capped at 125 cycles.
+- FD002 contains multiple operating conditions and
+  presents a more challenging prediction problem.
+- NASA C-MAPSS is a simulated dataset.
+- Predictions are intended for research and educational
+  demonstrations, not certified aircraft maintenance
+  or safety decisions.
+
+---
+
+## 📚 Acknowledgements
+
+Dataset: NASA Commercial Modular Aero-Propulsion
+System Simulation (C-MAPSS).
+
+---
+
+<p align="center">
+  <b>MachHigh — Predictive Maintenance, Taking Flight. ✈️</b>
+</p>
