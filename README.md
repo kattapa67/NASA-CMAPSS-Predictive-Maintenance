@@ -2,15 +2,11 @@
 
 ## 1. Project Overview
 
-A deep learning-based predictive maintenance project that estimates
-the Remaining Useful Life (RUL) of simulated turbofan engines using
-multivariate sensor time-series data.
+A deep learning-based predictive maintenance project that estimates the Remaining Useful Life (RUL) of simulated turbofan engines using multivariate sensor time-series data.
 
-The project uses NASA C-MAPSS datasets FD001 and FD002 and implements
-a Long Short-Term Memory (LSTM) neural network using PyTorch.
+The project uses NASA C-MAPSS datasets FD001 and FD002 and implements a Long Short-Term Memory (LSTM) neural network using PyTorch.
 
-The objective is to predict how many operating cycles an engine has
-remaining before simulated failure.
+The objective is to predict how many operating cycles an engine has remaining before simulated failure.
 
 ## 2. Project Objectives
 
@@ -22,17 +18,14 @@ remaining before simulated failure.
 
 ## 3. Dataset
 
-Dataset: NASA Commercial Modular Aero-Propulsion System Simulation
-(C-MAPSS).
+**Dataset:** NASA Commercial Modular Aero-Propulsion System Simulation (C-MAPSS).
 
 | Dataset | Operating Conditions | Fault Modes |
 |---|---|---|
 | FD001 | One | One |
 | FD002 | Multiple | One |
 
-The training datasets contain complete run-to-failure trajectories.
-The test datasets contain partial engine trajectories with corresponding
-RUL labels.
+The training datasets contain complete run-to-failure trajectories. The test datasets contain partial engine trajectories with corresponding RUL labels.
 
 ### Combined Dataset Statistics
 
@@ -40,7 +33,7 @@ RUL labels.
 |---|---:|---:|
 | FD001 | 20,631 | 100 |
 | FD002 | 53,759 | 260 |
-| Combined | 74,390 | 360 |
+| **Combined** | **74,390** | **360** |
 
 ## 4. Data Preprocessing
 
@@ -75,28 +68,25 @@ The final model is a two-layer LSTM regression network.
 | Learning rate | 0.001 |
 | Batch size | 128 |
 
-The final LSTM output is passed through a fully connected layer
-to estimate the engine's capped RUL.
+The final LSTM output is passed through a fully connected layer to estimate the engine's capped RUL.
 
 ## 6. Official Test Results
 
-Metrics below use capped RUL targets (maximum 125 cycles).
+The following results are from the final selected Combined LSTM model. Metrics use capped RUL targets (maximum 125 cycles).
 
 | Metric | FD001 | FD002 |
 |---|---:|---:|
-| MAE | 10.4497 | 12.5421 |
-| RMSE | 14.2352 | 16.6822 |
-| R² | 0.8738 | 0.8491 |
-| NASA Score | 339.0785 | 1303.3428 |
+| MAE | 11.2132 | 14.7793 |
+| RMSE | 14.4142 | 19.0910 |
+| R² | 0.8706 | 0.8023 |
+| NASA Score | 277.10 | 1676.61 |
 
 ### Interpretation
 
-- FD001 achieved an MAE of approximately 10.45 cycles.
-- FD002 achieved an MAE of approximately 12.54 cycles.
-- The model performed reasonably across both single-condition and
-  multi-condition datasets.
-- FD002 remained more challenging due to its multiple operating
-  conditions.
+- FD001 achieved an MAE of approximately 11.21 cycles.
+- FD002 achieved an MAE of approximately 14.78 cycles.
+- The model performed across both single-condition and multi-condition datasets.
+- FD002 remained more challenging due to its multiple operating conditions.
 
 ## 7. Reusable Prediction Pipeline
 
@@ -122,20 +112,18 @@ FD002 test engine 1:
 
 ## 8. Model Verification
 
-The saved model was independently reloaded and evaluated against
-previously generated predictions.
+The saved model was independently reloaded and evaluated against previously generated predictions.
 
 | Dataset | Engines Verified |
 |---|---:|
 | FD001 | 100 |
 | FD002 | 259 |
 
-Maximum prediction difference was approximately 0.000004 cycles,
-confirming successful model reconstruction and reproducibility.
+The maximum prediction difference was approximately 0.000004 cycles, confirming successful model reconstruction and reproducibility.
 
 ## 9. Saved Model Artifacts
 
-The following artifacts are stored in the models directory:
+The trained model and preprocessing artifacts are included in the repository:
 
 - `combined_fd001_fd002_lstm.pth`
 - `combined_fd001_fd002_scaler.pkl`
@@ -152,6 +140,7 @@ These files preserve the trained model and its preprocessing configuration.
 - Pandas
 - Matplotlib
 - Scikit-learn
+- XGBoost
 - Jupyter Notebook
 
 ## 11. Project Limitations
@@ -159,10 +148,8 @@ These files preserve the trained model and its preprocessing configuration.
 - The model predicts capped RUL, with a maximum target of 125 cycles.
 - Predictions may be less accurate for certain engines and RUL ranges.
 - Multiple operating conditions make FD002 more challenging.
-- C-MAPSS is a simulated dataset and does not represent direct
-  observations from commercial aircraft engines.
-- This model is intended for research and educational purposes.
-  It is not a certified aircraft maintenance or safety system.
+- C-MAPSS is a simulated dataset and does not represent direct observations from commercial aircraft engines.
+- This model is intended for research and educational purposes. It is not a certified aircraft maintenance or safety system.
 
 ## 12. Future Improvements
 
@@ -175,8 +162,12 @@ These files preserve the trained model and its preprocessing configuration.
 
 ## 13. Attribution
 
-Dataset: NASA Commercial Modular Aero-Propulsion System Simulation
-(C-MAPSS).
+Dataset: NASA Commercial Modular Aero-Propulsion System Simulation (C-MAPSS).
 
-Consult the dataset provider's terms and applicable usage permissions
-before redistribution or commercial use.
+The dataset was obtained through a publicly available dataset mirror. Refer to the original dataset provider's terms and applicable licence before redistribution or commercial use.
+
+---
+
+**Project:** NASA C-MAPSS Predictive Maintenance  
+**Model:** Combined FD001 + FD002 LSTM  
+**Framework:** PyTorch
