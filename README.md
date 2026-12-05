@@ -1,4 +1,4 @@
-# 🚀 MachHigh — Predictive Maintenance with Deep Learning
+#  MachHigh — Predictive Maintenance with Deep Learning
 
 <p align="center">
   <b>Predicting the Remaining Useful Life of Turbofan Engines</b>
