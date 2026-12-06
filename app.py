@@ -119,6 +119,12 @@ def load_test_data(dataset):
     )
 
 
+@st.cache_data
+def load_prediction_results(dataset):
+    """Load per-engine predictions and ground-truth RUL for NASA test engines."""
+    return pd.read_csv(RESULTS_DIR / f"{dataset.lower()}_predictions.csv")
+
+
 # ---------------- DASHBOARD UI ----------------
 
 st.title("✈️ NASA C-MAPSS Predictive Maintenance")
@@ -150,6 +156,10 @@ engine_history = test_data[
 ].copy()
 
 prediction = predict_engine(engine_history)
+prediction_results = load_prediction_results(dataset)
+engine_result = prediction_results.loc[
+    prediction_results["engine_id"] == engine_id
+]
 
 # ---------------- PREDICTION DISPLAY ----------------
 
@@ -160,21 +170,56 @@ elif prediction <= 50:
 else:
     status = "Healthy"
 
-col1, col2, col3 = st.columns(3)
+# Ground-truth RUL is available for the labelled NASA test engines.
+if not engine_result.empty:
+    actual_rul = float(engine_result.iloc[0]["actual_rul"])
+    signed_deviation = float(prediction - actual_rul)
+    absolute_error = abs(signed_deviation)
+    percentage_error = (
+        absolute_error / abs(actual_rul) * 100
+        if actual_rul != 0 else None
+    )
+
+    st.subheader("Prediction vs Actual RUL")
+    metric_cols = st.columns(5)
+
+    metric_cols[0].metric("Predicted RUL", f"{prediction:.1f} cycles")
+    metric_cols[1].metric("Actual RUL", f"{actual_rul:.1f} cycles")
+    metric_cols[2].metric(
+        "Deviation",
+        f"{signed_deviation:+.1f} cycles",
+        help="Predicted RUL − Actual RUL. Positive means overprediction; negative means underprediction."
+    )
+    metric_cols[3].metric("Absolute Error", f"{absolute_error:.1f} cycles")
+    metric_cols[4].metric(
+        "Percentage Error",
+        f"{percentage_error:.2f}%" if percentage_error is not None else "N/A"
+    )
+
+    comparison_df = pd.DataFrame({
+        "RUL type": ["Predicted RUL", "Actual RUL"],
+        "Cycles": [prediction, actual_rul]
+    }).set_index("RUL type")
+    st.bar_chart(comparison_df)
+
+    if signed_deviation > 0:
+        st.warning("The model overpredicted the engine's remaining useful life.")
+    elif signed_deviation < 0:
+        st.info("The model underpredicted the engine's remaining useful life.")
+    else:
+        st.success("The prediction exactly matches the actual RUL.")
+else:
+    st.info(
+        "Actual RUL is not available for this engine in the labelled "
+        "prediction results, so deviation cannot be calculated."
+    )
+
+col1, col2 = st.columns(2)
 
 with col1:
-    st.metric(
-        "Predicted Remaining Useful Life",
-        f"{prediction:.1f} cycles"
-    )
+    st.metric("Engine Status", status)
 
 with col2:
-    st.metric(
-        "Engine Status",
-        status
-    )
-
-with col3:
     st.metric(
         "Observed Cycles",
         int(engine_history["time_cycles"].max())
