@@ -196,12 +196,6 @@ if not engine_result.empty:
         f"{percentage_error:.2f}%" if percentage_error is not None else "N/A"
     )
 
-    comparison_df = pd.DataFrame({
-        "RUL type": ["Predicted RUL", "Actual RUL"],
-        "Cycles": [prediction, actual_rul]
-    }).set_index("RUL type")
-    st.bar_chart(comparison_df)
-
     if signed_deviation > 0:
         st.warning("The model overpredicted the engine's remaining useful life.")
     elif signed_deviation < 0:
